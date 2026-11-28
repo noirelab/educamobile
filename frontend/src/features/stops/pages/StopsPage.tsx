@@ -105,7 +105,7 @@ export function StopsPage() {
               {creating && (
                 <span
                   role="status"
-                  className="glass-strong absolute left-3 top-3 z-[500] rounded-[12px] px-3 py-1.5 text-caption text-ink"
+                  className="surface absolute left-3 top-3 z-[500] rounded-[12px] px-3 py-1.5 text-caption text-ink"
                 >
                   Clique no mapa para posicionar
                 </span>

@@ -3,22 +3,20 @@ import { LogOut, Menu } from 'lucide-react'
 import { breadcrumbFor, ROLE_LABELS } from '@/app/nav'
 import { useAuth } from '@/shared/auth/useAuth'
 import { Button } from '@/shared/ui/button'
-import { GlassPanel } from '@/shared/ui/GlassPanel'
-import { useLiquidGlass } from '@/shared/ui/useLiquidGlass'
+import { Surface } from '@/shared/ui/Surface'
 
 type TopbarProps = { onOpenMenu: () => void }
 
 export function Topbar({ onOpenMenu }: TopbarProps) {
   const { user, role, logout } = useAuth()
   const location = useLocation()
-  const chipRef = useLiquidGlass<HTMLAnchorElement>(true, 999, true)
 
   if (!user || !role) return null
 
   const crumbs = breadcrumbFor(location.pathname)
 
   return (
-    <GlassPanel as="header" className="flex h-16 items-center justify-between gap-3 px-5">
+    <Surface as="header" className="flex h-16 items-center justify-between gap-3 px-5">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <Button variant="ghost" size="icon" className="shrink-0 lg:hidden" aria-label="Abrir menu" onClick={onOpenMenu}>
           <Menu strokeWidth={1.75} />
@@ -44,10 +42,9 @@ export function Topbar({ onOpenMenu }: TopbarProps) {
       </div>
       <div className="flex min-w-0 shrink items-center gap-3 sm:shrink-0">
         <Link
-          ref={chipRef}
           to="/profile"
           aria-label={`Perfil de ${user.nome}`}
-          className="glass glass-strong liquid flex min-w-0 shrink-0 items-center gap-2.5 rounded-full px-2 py-1.5 text-label sm:px-3.5 sm:py-2"
+          className="flex border border-line bg-surface transition-colors hover:bg-surface-muted min-w-0 shrink-0 items-center gap-2.5 rounded-full px-2 py-1.5 text-label sm:px-3.5 sm:py-2"
         >
           <span
             aria-hidden="true"
@@ -63,6 +60,6 @@ export function Topbar({ onOpenMenu }: TopbarProps) {
           <span className="hidden sm:inline">Sair</span>
         </Button>
       </div>
-    </GlassPanel>
+    </Surface>
   )
 }

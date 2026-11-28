@@ -15,7 +15,7 @@ export function Toaster() {
     position: 'bottom-right',
     style: toasterStyle,
     toastOptions: {
-      className: 'glass-strong font-sans text-[14px] text-ink',
+      className: 'surface font-sans text-[14px] text-ink',
     },
   })
 }

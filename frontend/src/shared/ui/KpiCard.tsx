@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
-import { useLiquidGlass } from '@/shared/ui/useLiquidGlass'
 import { Skeleton } from '@/shared/ui/Skeleton'
 
 type KpiTone = 'default' | 'warning' | 'danger'
@@ -21,11 +20,9 @@ const toneClass: Record<KpiTone, string> = {
 }
 
 export function KpiCard({ label, value, icon: Icon, tone = 'default', loading = false }: KpiCardProps) {
-  const ref = useLiquidGlass<HTMLDivElement>(true, 22, true)
   return (
     <div
-      ref={ref}
-      className="glass liquid lift flex min-h-[104px] flex-col justify-between gap-2 p-[18px]"
+      className="surface lift flex min-h-[104px] flex-col justify-between gap-2 p-[18px]"
       data-tone={tone}
       aria-busy={loading || undefined}
     >

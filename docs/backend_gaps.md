@@ -1,4 +1,14 @@
-> **Obsoleto.** Este documento descreve o escopo anterior à reformulação para transporte escolar seguro (ver `docs/reformulacao/README.md`). Mantido só como histórico.
+# Lacunas do escopo atual (transporte escolar seguro)
+
+Levantado em 28/11/2026, comparando a decisão do grupo com os commits até `32c28cd`. O frontend não cobre estes itens até o backend entregar.
+
+| Falta | Uso no frontend | Enquanto não existir |
+| --- | --- | --- |
+| Cálculo automático da rota: sugerir as paradas e a ordem delas a partir dos endereços (coordenadas) dos alunos inscritos e da escola | Botão "calcular rota" no editor de rota do gestor | O gestor escolhe as paradas e a ordem manualmente (`PUT /rotas/{id}/paradas`). A API só calcula o trajeto em linha reta e `distancia_m` |
+
+---
+
+> **Obsoleto daqui para baixo.** O restante descreve o escopo anterior à reformulação para transporte escolar seguro (ver `docs/reformulacao/README.md`). Mantido só como histórico.
 
 # O que falta no backend para o frontend
 

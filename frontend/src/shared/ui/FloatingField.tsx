@@ -25,7 +25,7 @@ export const FloatingField = forwardRef<HTMLInputElement, FloatingFieldProps>(fu
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          'peer h-[52px] w-full rounded-[14px] border border-line bg-glass-strong px-3.5 pb-1.5 pt-5 font-sans text-body text-ink outline-none transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-accent focus:shadow-[0_0_0_4px_rgba(15,118,110,0.18)]',
+          'peer h-[52px] w-full rounded-[14px] border border-line bg-surface px-3.5 pb-1.5 pt-5 font-sans text-body text-ink outline-none transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-accent focus:shadow-[0_0_0_4px_rgba(15,118,110,0.18)]',
           trailing && 'pr-14',
           error && 'border-danger',
           className,

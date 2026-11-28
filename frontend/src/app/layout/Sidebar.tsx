@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '@/shared/auth/useAuth'
 import { cn } from '@/shared/lib/utils'
-import { GlassPanel } from '@/shared/ui/GlassPanel'
+import { Surface } from '@/shared/ui/Surface'
 import { ROLE_LABELS, visibleNav } from '../nav'
 
 type NavListProps = { onNavigate?: () => void }
@@ -80,12 +80,12 @@ export function SidebarBody({ onNavigate }: NavListProps) {
 
 export function Sidebar() {
   return (
-    <GlassPanel
+    <Surface
       as="aside"
       className="sticky top-5 hidden h-[calc(100vh-2.5rem)] flex-col p-5 text-on-sidebar lg:flex"
-      style={{ background: 'var(--sidebar-glass)' }}
+      style={{ background: 'var(--sidebar-bg)' }}
     >
       <SidebarBody />
-    </GlassPanel>
+    </Surface>
   )
 }

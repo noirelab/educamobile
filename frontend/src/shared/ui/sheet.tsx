@@ -19,7 +19,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
     className={cn(
-      "dialog-overlay fixed inset-0 z-50 bg-[rgba(15,30,51,0.35)] backdrop-blur-[4px]",
+      "dialog-overlay fixed inset-0 z-50 bg-[rgba(15,30,51,0.35)]",
       className
     )}
     {...props}
@@ -29,7 +29,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
 const sheetVariants = cva(
-  "glass fixed z-50 gap-4 p-6 text-ink",
+  "surface fixed z-50 gap-4 p-6 text-ink",
   {
     variants: {
       side: {

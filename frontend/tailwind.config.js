@@ -18,7 +18,7 @@ export default {
   			mono: ['13px', { lineHeight: '18px', fontWeight: '400' }]
   		},
   		boxShadow: {
-  			glass: 'var(--shadow-glass)',
+  			surface: 'var(--shadow-surface)',
   			focus: 'var(--focus-ring)'
   		},
   		borderRadius: {
@@ -46,10 +46,9 @@ export default {
   				muted: 'var(--ink-muted)'
   			},
   			line: 'var(--line)',
-  			glass: {
-  				DEFAULT: 'var(--glass)',
-  				dense: 'var(--glass-dense)',
-  				strong: 'var(--glass-strong)'
+  			surface: {
+				DEFAULT: 'var(--surface)',
+				muted: 'var(--surface-muted)'
   			},
   			'on-sidebar': 'var(--on-sidebar)',
   			'warning-text': 'var(--warning-text)',

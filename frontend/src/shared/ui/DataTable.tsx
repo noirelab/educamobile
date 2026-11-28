@@ -19,7 +19,7 @@ type DataTableProps<T> = {
 
 export function DataTable<T>({ columns, rows, rowHref, footer, embedded = false }: DataTableProps<T>) {
   const isCompact = useMediaQuery('(max-width: 767px)')
-  const surface = embedded ? undefined : 'glass glass-dense'
+  const surface = embedded ? undefined : 'surface'
 
   if (isCompact) {
     return (

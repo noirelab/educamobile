@@ -1,5 +1,5 @@
 @import './shared/styles/tokens.css';
-@import './shared/styles/glass.css';
+@import './shared/styles/surface.css';
 @import './shared/styles/motion.css';
 
 @tailwind base;

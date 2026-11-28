@@ -23,7 +23,7 @@ export function AppShell() {
         <SheetContent
           side="left"
           className="w-[260px] border-0 p-5 text-on-sidebar sm:max-w-[260px]"
-          style={{ background: 'var(--sidebar-glass)' }}
+          style={{ background: 'var(--sidebar-bg)' }}
         >
           <SheetTitle className="sr-only">EducaMobile</SheetTitle>
           <SheetDescription className="sr-only">Navegação principal</SheetDescription>

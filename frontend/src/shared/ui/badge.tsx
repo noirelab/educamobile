@@ -13,7 +13,7 @@ const badgeVariants = cva(
         warning: "bg-[rgba(245,158,11,0.15)] text-warning-text",
         muted: "bg-[rgba(15,30,51,0.08)] text-ink-muted",
         destructive: "bg-[rgba(220,38,38,0.1)] text-danger",
-        secondary: "bg-glass-strong text-ink",
+        secondary: "bg-surface text-ink",
         outline: "border border-line text-ink",
       },
     },

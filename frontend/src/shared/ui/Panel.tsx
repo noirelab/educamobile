@@ -1,21 +1,18 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/shared/lib/utils'
-import { useLiquidGlass } from './useLiquidGlass'
 
 type PanelProps = {
   title?: string
   caption?: string
   actions?: ReactNode
   dense?: boolean
-  liquid?: boolean
   className?: string
   children?: ReactNode
 }
 
-export function Panel({ title, caption, actions, dense = false, liquid = true, className, children }: PanelProps) {
-  const ref = useLiquidGlass<HTMLElement>(liquid && !dense, 22)
+export function Panel({ title, caption, actions, dense = false, className, children }: PanelProps) {
   return (
-    <section ref={ref} className={cn('glass p-5 lg:p-6', liquid && !dense && 'liquid', dense && 'glass-dense', className)}>
+    <section className={cn('surface', dense ? 'p-4' : 'p-5 lg:p-6', className)}>
       {(title || actions) && (
         <header className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
           {title && (

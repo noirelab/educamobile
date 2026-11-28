@@ -29,7 +29,7 @@ export function Field({ label, error, children }: FieldProps) {
     <div className="my-3.5">
       <div
         className={cn(
-          'relative h-[52px] rounded-[14px] border border-line bg-glass-strong transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:border-accent focus-within:shadow-[0_0_0_4px_rgba(15,118,110,0.18)] [&:focus-within>label]:text-accent',
+          'relative h-[52px] rounded-[14px] border border-line bg-surface transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:border-accent focus-within:shadow-[0_0_0_4px_rgba(15,118,110,0.18)] [&:focus-within>label]:text-accent',
           error && 'border-danger',
         )}
       >

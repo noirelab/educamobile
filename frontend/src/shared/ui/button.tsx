@@ -12,9 +12,9 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(15,118,110,0.25)] hover:bg-accent-hover",
         secondary:
-          "border border-line bg-glass-strong text-ink shadow-sm hover:bg-white/80",
+          "border border-line bg-surface text-ink shadow-sm hover:bg-surface-muted",
         outline:
-          "border border-line bg-glass-strong text-ink shadow-sm hover:bg-white/80",
+          "border border-line bg-surface text-ink shadow-sm hover:bg-surface-muted",
         ghost:
           "bg-transparent text-ink-muted hover:bg-[rgba(15,30,51,0.06)] hover:text-ink",
         destructive:

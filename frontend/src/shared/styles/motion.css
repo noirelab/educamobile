@@ -1,10 +1,4 @@
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes drift {
-    to {
-      transform: translate(6vw, 4vh) scale(1.15) rotate(20deg);
-    }
-  }
-
   @keyframes shimmer {
     from {
       background-position: 200% 0;
@@ -43,22 +37,6 @@
     to {
       opacity: 1;
     }
-  }
-
-  .aurora i {
-    animation: drift 22s var(--ease) infinite alternate;
-  }
-
-  .aurora i:nth-child(2) {
-    animation-duration: 28s;
-  }
-
-  .aurora i:nth-child(3) {
-    animation-duration: 34s;
-  }
-
-  .aurora i:nth-child(4) {
-    animation-duration: 18s;
   }
 
   .skeleton {

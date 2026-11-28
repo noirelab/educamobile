@@ -5,7 +5,7 @@ import { ApiError, errorMessage } from '@/shared/api/errors'
 import { useAuth } from '@/shared/auth/useAuth'
 import { Button } from '@/shared/ui/button'
 import { FloatingField } from '@/shared/ui/FloatingField'
-import { GlassPanel } from '@/shared/ui/GlassPanel'
+import { Surface } from '@/shared/ui/Surface'
 
 function safeNext(value: string | null): string {
   if (!value) return '/'
@@ -49,7 +49,7 @@ export function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <GlassPanel strong className="flex w-full max-w-[400px] flex-col p-8">
+      <Surface className="flex w-full max-w-[400px] flex-col p-8">
         <div className="flex flex-col gap-1">
           <h1 className="text-title font-bold text-ink">EducaMobile</h1>
           <p className="text-caption text-ink-muted">Gestão escolar e mobilidade</p>
@@ -114,7 +114,7 @@ export function LoginPage() {
             </div>
           </form>
         </div>
-      </GlassPanel>
+      </Surface>
     </main>
   )
 }

@@ -86,7 +86,7 @@ export function RoutesPage() {
           )
         }
       >
-        <span className="glass-strong inline-flex items-center gap-2 rounded-[12px] px-3 py-1.5 text-caption text-ink-muted">
+        <span className="surface inline-flex items-center gap-2 rounded-[12px] px-3 py-1.5 text-caption text-ink-muted">
           <Info size={16} strokeWidth={1.75} aria-hidden="true" className="text-accent" />
           Trajeto em linha reta entre paradas
         </span>
