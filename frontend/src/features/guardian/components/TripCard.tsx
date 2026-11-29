@@ -45,7 +45,7 @@ export function TripCard({ trip, childId }: { trip: ViagemDoFilho; childId: numb
       {eta !== null && inProgress && <p className="text-body text-ink">{`Chega à parada em cerca de ${eta} min`}</p>}
       {showMap && <LiveBusMap point={point} />}
       {allowed && point === null && <p className="text-caption text-ink-muted">Aguardando a posição do ônibus.</p>}
-      {inProgress && !allowed && <p className="text-caption text-ink-muted">Mapa disponível só durante a viagem.</p>}
+      {inProgress && !allowed && <p className="text-caption text-ink-muted">Mapa indisponível no momento.</p>}
     </Surface>
   )
 }

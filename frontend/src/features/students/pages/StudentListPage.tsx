@@ -1,7 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { useStopName } from '@/features/stops/hooks'
 import type { components } from '@/shared/api/schema'
 import { canWrite } from '@/shared/auth/permissions'
 import { useAuth } from '@/shared/auth/useAuth'
@@ -14,13 +13,15 @@ import { Panel } from '@/shared/ui/Panel'
 import { PageState } from '@/shared/ui/PageState'
 import { Pager } from '@/shared/ui/Pager'
 import { usePager } from '@/shared/ui/usePager'
-import { useStudents } from '../hooks'
+import { useStopOptions, useStudents } from '../hooks'
 import { TURNO_LABEL } from '../schemas'
 
 type EstudanteLer = components['schemas']['EstudanteLer']
 
 function StopNameCell({ id }: { id: number | null }): ReactNode {
-  return useStopName(id)
+  const stops = useStopOptions(id !== null)
+  if (id === null || !stops.data) return '—'
+  return stops.data.find((stop) => stop.id === id)?.nome ?? '—'
 }
 
 export function StudentListPage() {

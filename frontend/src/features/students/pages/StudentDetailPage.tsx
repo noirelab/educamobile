@@ -1,6 +1,5 @@
 import { Pencil, Trash2 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useSchool } from '@/features/schools/hooks'
 import { canWrite } from '@/shared/auth/permissions'
 import { useAuth } from '@/shared/auth/useAuth'
 import { formatDate } from '@/shared/lib/format'
@@ -13,7 +12,7 @@ import { notifySuccess } from '@/shared/ui/toast'
 import { GuardiansPanel } from '../components/GuardiansPanel'
 import { PhotoPanel } from '../components/PhotoPanel'
 import { StudentMiniMap } from '../components/StudentMiniMap'
-import { useDeleteStudent, useStopOptions, useStudent } from '../hooks'
+import { useDeleteStudent, useSchoolOptions, useStopOptions, useStudent } from '../hooks'
 import { TURNO_LABEL } from '../schemas'
 
 export function StudentDetailPage() {
@@ -23,7 +22,7 @@ export function StudentDetailPage() {
   const { role } = useAuth()
   const query = useStudent(studentId)
   const stops = useStopOptions(true)
-  const school = useSchool(query.data?.escola_id ?? 0)
+  const schools = useSchoolOptions()
   const remove = useDeleteStudent()
 
   if (query.isPending) return <PageState status="loading" />
@@ -89,7 +88,7 @@ export function StudentDetailPage() {
             </div>
             <div className="flex flex-col gap-1">
               <dt className="text-label text-ink-muted">Escola</dt>
-              <dd className="text-body font-medium text-ink">{school.data?.nome ?? '—'}</dd>
+              <dd className="text-body font-medium text-ink">{schools.data?.find((escola) => escola.id === student.escola_id)?.nome ?? '—'}</dd>
             </div>
             <div className="flex flex-col gap-1">
               <dt className="text-label text-ink-muted">Parada</dt>

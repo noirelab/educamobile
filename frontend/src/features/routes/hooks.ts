@@ -9,6 +9,7 @@ import {
   listEditorStops,
   listEnrollments,
   listRoutes,
+  listSchoolOptions,
   listSchoolStudents,
   listVehicleOptions,
   replaceEnrollments,
@@ -79,6 +80,10 @@ export function useDeleteRoute() {
     mutationFn: (id: number) => deleteRoute(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['routes', 'all'] }),
   })
+}
+
+export function useSchoolOptions() {
+  return useQuery({ queryKey: ['routes', 'school-options'], queryFn: listSchoolOptions })
 }
 
 export function useCrewOptions() {

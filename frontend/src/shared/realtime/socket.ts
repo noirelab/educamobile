@@ -23,6 +23,7 @@ async function defaultFreshToken(): Promise<string | null> {
 export function createRealtime({ url, socketFactory = (u) => new WebSocket(u), getFreshToken = defaultFreshToken }: Options) {
   const channels = new Map<string, Set<Listener>>()
   const states = new Map<string, ChannelState>()
+  const ended = new Set<string>()
   let socket: WebSocket | null = null
   let authenticated = false
   let attempt = 0
@@ -44,7 +45,9 @@ export function createRealtime({ url, socketFactory = (u) => new WebSocket(u), g
       case 'autenticado':
         authenticated = true
         attempt = 0
-        channels.forEach((_, name) => send({ tipo: 'inscrever', canal: name }))
+        channels.forEach((_, name) => {
+          if (!ended.has(name)) send({ tipo: 'inscrever', canal: name })
+        })
         return
       case 'inscrito':
         setState(canal, 'live')
@@ -53,6 +56,7 @@ export function createRealtime({ url, socketFactory = (u) => new WebSocket(u), g
         setState(canal, 'refused')
         return
       case 'canal_encerrado':
+        ended.add(canal)
         setState(canal, 'closed')
         return
       case 'cancelado':
@@ -92,9 +96,9 @@ export function createRealtime({ url, socketFactory = (u) => new WebSocket(u), g
       socket = null
       authenticated = false
       channels.forEach((_, name) => {
-        if (states.get(name) !== 'refused') setState(name, 'connecting')
+        if (states.get(name) !== 'refused' && !ended.has(name)) setState(name, 'connecting')
       })
-      if (channels.size === 0) return
+      if ([...channels.keys()].every((name) => ended.has(name))) return
       const delay = BACKOFF_MS[Math.min(attempt, BACKOFF_MS.length - 1)]
       attempt += 1
       retryTimer = setTimeout(connect, delay)
@@ -123,6 +127,7 @@ export function createRealtime({ url, socketFactory = (u) => new WebSocket(u), g
       if (set.size > 0) return
       channels.delete(canal)
       states.delete(canal)
+      ended.delete(canal)
       if (authenticated) send({ tipo: 'cancelar', canal })
       if (channels.size === 0) {
         if (retryTimer) clearTimeout(retryTimer)

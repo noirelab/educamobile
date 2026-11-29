@@ -43,6 +43,12 @@ type InscricaoLer = components['schemas']['InscricaoLer']
 type InscricaoItem = components['schemas']['InscricaoItem']
 type EstudantesPagina = components['schemas']['EstudantesPagina']
 
+type EscolaLer = components['schemas']['EscolaLer']
+
+export function listSchoolOptions() {
+  return api<EscolaLer[]>('/escolas', { query: { limit: 200 } })
+}
+
 export function listVehicleOptions() {
   return api<VeiculosPagina>('/veiculos', { query: { limit: 200 } })
 }

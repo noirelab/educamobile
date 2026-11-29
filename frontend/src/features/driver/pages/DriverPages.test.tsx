@@ -203,4 +203,16 @@ describe('driver area', () => {
     await waitFor(() => expect(ids).toHaveLength(2))
     expect(ids[1]).toBe(ids[0])
   })
+
+  it('shows a refused start on the screen', async () => {
+    mockList([student(50, 'Lucas', 1, 'aguardando')], { ...TRIP, status: 'agendada' })
+    server.use(
+      http.post(`${API}/viagens/70/iniciar`, () => HttpResponse.json({ detail: 'Veículo com vistoria vencida' }, { status: 409 })),
+    )
+    renderWithRoutes('/driver/trips/70', ROUTES, 'motorista')
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('button', { name: 'Iniciar viagem' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Veículo com vistoria vencida')
+  })
 })

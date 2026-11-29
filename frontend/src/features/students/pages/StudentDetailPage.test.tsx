@@ -32,14 +32,14 @@ const ESTUDANTE = {
 function mockApi() {
   server.use(
     http.get(`${API}/estudantes/1`, () => HttpResponse.json(ESTUDANTE)),
-    http.get(`${API}/escolas/2`, () =>
-      HttpResponse.json({
+    http.get(`${API}/escolas`, () =>
+      HttpResponse.json([{
         id: 2,
         nome: 'EMEF Centro',
         codigo_inep: null,
         endereco: null,
         localizacao: { latitude: -25.4, longitude: -49.2 },
-      }),
+      }]),
     ),
     http.get(`${API}/estudantes/1/responsaveis`, () =>
       HttpResponse.json([

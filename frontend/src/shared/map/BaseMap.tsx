@@ -32,6 +32,7 @@ export function BaseMap({ center = DEFAULT_CENTER, zoom = DEFAULT_ZOOM, classNam
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution="&copy; OpenStreetMap contributors"
+        referrerPolicy="strict-origin-when-cross-origin"
       />
       {children}
     </MapContainer>

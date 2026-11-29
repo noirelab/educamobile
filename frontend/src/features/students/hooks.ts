@@ -9,6 +9,7 @@ import {
   getStudent,
   listGuardianLinks,
   listGuardianUsers,
+  listSchoolOptions,
   listStopOptions,
   listStudents,
   removeGuardianLink,
@@ -34,6 +35,10 @@ export function useStudent(id: number) {
     queryKey: ['students', 'detail', id],
     queryFn: () => getStudent(id),
   })
+}
+
+export function useSchoolOptions() {
+  return useQuery({ queryKey: ['students', 'school-options'], queryFn: listSchoolOptions })
 }
 
 export function useStopOptions(enabled = true) {

@@ -1,14 +1,13 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { meRequest } from '@/features/auth/api'
 import type { components } from '@/shared/api/schema'
-import { changePassword, createUser, listSchoolOptions, listSessions, listUsers, revokeSession, setUserActive } from './api'
+import { changePassword, createUser, getMe, listSchoolOptions, listSessions, listUsers, revokeSession, setUserActive } from './api'
 
 type UsuarioCriar = components['schemas']['UsuarioCriar']
 
 export function useMe() {
   return useQuery({
     queryKey: ['users', 'me'],
-    queryFn: meRequest,
+    queryFn: getMe,
   })
 }
 

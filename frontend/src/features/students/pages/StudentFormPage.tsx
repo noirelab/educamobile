@@ -1,7 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useAllSchools } from '@/features/schools/hooks'
 import { ApiError } from '@/shared/api/errors'
 import type { components } from '@/shared/api/schema'
 import { Button } from '@/shared/ui/button'
@@ -11,7 +10,7 @@ import { PageHeader } from '@/shared/ui/PageHeader'
 import { Panel } from '@/shared/ui/Panel'
 import { PageState } from '@/shared/ui/PageState'
 import { notifyError, notifySuccess } from '@/shared/ui/toast'
-import { useSaveStudent, useStopOptions, useStudent } from '../hooks'
+import { useSaveStudent, useSchoolOptions, useStopOptions, useStudent } from '../hooks'
 import { studentSchema, TURNO_LABEL, TURNOS, type StudentFormValues } from '../schemas'
 
 type EstudanteLer = components['schemas']['EstudanteLer']
@@ -55,7 +54,7 @@ function toPayload(values: StudentFormValues, student?: EstudanteLer): Estudante
 
 function StudentForm({ student }: { student?: EstudanteLer }) {
   const navigate = useNavigate()
-  const schools = useAllSchools()
+  const schools = useSchoolOptions()
   const stops = useStopOptions(true)
   const save = useSaveStudent(student?.id)
   const {

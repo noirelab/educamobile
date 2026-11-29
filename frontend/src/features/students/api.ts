@@ -37,6 +37,12 @@ export function deleteStudent(id: number) {
   return api<void>(`/estudantes/${id}`, { method: 'DELETE' })
 }
 
+type EscolaLer = components['schemas']['EscolaLer']
+
+export function listSchoolOptions() {
+  return api<EscolaLer[]>('/escolas', { query: { limit: 200 } })
+}
+
 export function listStopOptions() {
   return api<ParadaLer[]>('/paradas', { query: { limit: 200 } })
 }

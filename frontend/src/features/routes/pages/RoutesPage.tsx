@@ -20,9 +20,8 @@ import { Panel } from '@/shared/ui/Panel'
 import { Reveal } from '@/shared/ui/Reveal'
 import { notifyError, notifySuccess } from '@/shared/ui/toast'
 import { RoutesMap } from '../components/RoutesMap'
-import { useAllSchools } from '@/features/schools/hooks'
 import { Field } from '@/shared/ui/Field'
-import { useAllRoutes, useCreateRoute } from '../hooks'
+import { useAllRoutes, useCreateRoute, useSchoolOptions } from '../hooks'
 import { parseRouteName } from '../schemas'
 import { routeColor } from '../sequence'
 
@@ -33,7 +32,7 @@ export function RoutesPage() {
   const routes = useAllRoutes()
   const create = useCreateRoute()
   const [creating, setCreating] = useState(false)
-  const schools = useAllSchools()
+  const schools = useSchoolOptions()
   const [name, setName] = useState('')
   const [escolaId, setEscolaId] = useState('')
   const [turno, setTurno] = useState<'manha' | 'tarde'>('manha')

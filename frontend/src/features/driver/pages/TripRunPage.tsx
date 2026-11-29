@@ -7,7 +7,6 @@ import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { PageState } from '@/shared/ui/PageState'
 import { Surface } from '@/shared/ui/Surface'
-import { notifyError } from '@/shared/ui/toast'
 import { ConcludeDialog, EmergencyDialog } from '../components/RunDialogs'
 import { useRunList, useSendEvent, useStartTrip } from '../hooks'
 
@@ -32,6 +31,7 @@ export function TripRunPage() {
   const pendingIds = useRef(new Map<string, string>())
   const [busy, setBusy] = useState<number[]>([])
   const [rowErrors, setRowErrors] = useState<Record<number, string>>({})
+  const [startError, setStartError] = useState<string | null>(null)
 
   async function tap(student: ItemDaLista, tipo: TipoEvento) {
     if (inFlight.current.has(student.estudante_id)) return
@@ -89,10 +89,18 @@ export function TripRunPage() {
         <Button
           className="h-14 w-full text-[17px]"
           disabled={start.isPending}
-          onClick={() => start.mutate(undefined, { onError: notifyError })}
+          onClick={() => {
+            setStartError(null)
+            start.mutate(undefined, { onError: (e) => setStartError(errorMessage(e)) })
+          }}
         >
           Iniciar viagem
         </Button>
+      )}
+      {startError && (
+        <p role="alert" className="rounded-[14px] bg-[rgba(220,38,38,0.1)] p-3 text-body text-danger">
+          {startError}
+        </p>
       )}
 
       {groups.map((group) => (

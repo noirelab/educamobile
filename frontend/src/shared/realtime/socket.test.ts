@@ -119,4 +119,18 @@ describe('realtime client', () => {
     expect(FakeSocket.all).toHaveLength(1)
     expect(states[states.length - 1]).toBe('closed')
   })
+
+  it('does not subscribe again to an ended channel after reconnecting', async () => {
+    const rt = make()
+    rt.subscribe('viagem:7', () => {}, (s) => states.push(s))
+    await flush()
+    FakeSocket.all[0].open()
+    await flush()
+    FakeSocket.all[0].receive({ tipo: 'autenticado' })
+    FakeSocket.all[0].receive({ tipo: 'canal_encerrado', canal: 'viagem:7' })
+    FakeSocket.all[0].close()
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(FakeSocket.all).toHaveLength(1)
+    expect(states[states.length - 1]).toBe('closed')
+  })
 })

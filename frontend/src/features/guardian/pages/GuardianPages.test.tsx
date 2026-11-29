@@ -154,7 +154,7 @@ describe('guardian area', () => {
     mockChild({ ...TODAY, viagens: [{ ...TODAY.viagens[0], posicao: null }] })
     renderWithRoutes('/guardian/children/50', ROUTES, 'responsavel')
 
-    expect(await screen.findByText('Mapa disponível só durante a viagem.')).toBeInTheDocument()
+    expect(await screen.findByText('Mapa indisponível no momento.')).toBeInTheDocument()
     expect(screen.queryByTestId('map')).not.toBeInTheDocument()
     channel.state = 'live'
   })

@@ -8,6 +8,10 @@ export function createUser(body: UsuarioCriar): Promise<UsuarioLer> {
   return api<UsuarioLer>('/usuarios', { method: 'POST', json: body })
 }
 
+export function getMe(): Promise<UsuarioLer> {
+  return api<UsuarioLer>('/auth/me')
+}
+
 export function changePassword(body: { senha_atual: string; senha_nova: string }): Promise<void> {
   return api<void>('/auth/senha', { method: 'PUT', json: body })
 }
