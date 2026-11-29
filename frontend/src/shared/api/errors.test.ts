@@ -40,4 +40,10 @@ describe('errorMessage', () => {
   it('falls back for non-ApiError values', () => {
     expect(errorMessage(new Error('boom'))).toBe('Erro inesperado. Tente novamente')
   })
+
+  it('reads an object detail with mensagem and keeps the extra fields', () => {
+    const error = toApiError(409, { detail: { mensagem: 'Não pode concluir', pendencias: ['Ana: ainda está a bordo'] } })
+    expect(error.detail).toBe('Não pode concluir')
+    expect(error.extra.pendencias).toEqual(['Ana: ainda está a bordo'])
+  })
 })

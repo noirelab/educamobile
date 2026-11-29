@@ -4,23 +4,32 @@ import { breadcrumbFor, visibleNav } from './nav'
 describe('visibleNav', () => {
   it('lists the menu items a gestor can access', () => {
     expect(visibleNav('gestor').map((item) => item.path)).toEqual([
-      '/',
+      '/fleet',
+      '/trips',
+      '/alerts',
       '/schools',
       '/students',
       '/stops',
       '/routes',
+      '/vehicles',
+      '/drivers',
+      '/reports',
       '/users',
     ])
   })
 
-  it.each(['motorista', 'monitor', 'responsavel'] as const)('shows no registration menu for %s', (role) => {
+  it('adds settings and audit for the admin', () => {
+    expect(visibleNav('admin').map((item) => item.path).slice(-2)).toEqual(['/settings', '/audit'])
+  })
+
+  it.each(['motorista', 'monitor', 'responsavel', 'escola'] as const)('shows no panel menu for %s', (role) => {
     expect(visibleNav(role)).toEqual([])
   })
 })
 
 describe('breadcrumbFor', () => {
   it('labels the section of a path', () => {
-    expect(breadcrumbFor('/')).toEqual(['Painel'])
+    expect(breadcrumbFor('/fleet')).toEqual(['Painel da frota'])
     expect(breadcrumbFor('/students')).toEqual(['Estudantes'])
   })
 

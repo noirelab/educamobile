@@ -11,6 +11,7 @@ import { PageHeader } from '@/shared/ui/PageHeader'
 import { PageState } from '@/shared/ui/PageState'
 import { Panel } from '@/shared/ui/Panel'
 import { notifyError, notifySuccess } from '@/shared/ui/toast'
+import { SessionsList } from '../components/SessionsList'
 import { useChangePassword, useMe } from '../hooks'
 import { PERFIL_LABEL } from '../labels'
 import { passwordChangeSchema, type PasswordChangeValues } from '../schemas'
@@ -123,6 +124,7 @@ export function ProfilePage() {
         <p className="pb-4 text-body text-ink-muted">
           Se perdeu um celular ou usou um computador de outra pessoa, encerre todas as sessões.
         </p>
+        <SessionsList />
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => logout()}>
             <LogOut aria-hidden="true" />

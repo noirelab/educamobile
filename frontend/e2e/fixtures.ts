@@ -63,11 +63,12 @@ export async function seedScenario(request: APIRequestContext): Promise<Scenario
   const prefix = uniquePrefix()
   const stamp = Date.now()
 
+  const center = randomCoordinates()
   const school = await apiPost<IdRecord & { nome: string }>(request, adminToken, '/escolas', {
     nome: `${prefix} escola`,
     codigo_inep: randomInep(),
     endereco: 'Rua E2E, 100',
-    localizacao: randomCoordinates(),
+    localizacao: center,
   })
 
   const gestor = { email: `e2e-${stamp}-gestor@exemplo.com`, password: SCENARIO_PASSWORD }
@@ -78,9 +79,8 @@ export async function seedScenario(request: APIRequestContext): Promise<Scenario
     perfil: 'gestor',
   })
 
-  const center = randomCoordinates()
   const paradas: Scenario['paradas'] = []
-  for (const [index, offset] of [0, 0.05, 0.1].entries()) {
+  for (const [index, offset] of [0.1, 0.05, 0].entries()) {
     const localizacao = { latitude: center.latitude + offset, longitude: center.longitude + offset / 2 }
     const parada = await apiPost<IdRecord & { nome: string }>(request, adminToken, '/paradas', {
       nome: `${prefix} parada ${index + 1}`,

@@ -7,6 +7,7 @@ const base = {
   perfil: 'admin',
   senha: 'Senha-forte-123',
   confirmar_senha: 'Senha-forte-123',
+  escola_id: '',
 }
 
 describe('userCreateSchema', () => {

@@ -40,3 +40,39 @@ export function deleteStudent(id: number) {
 export function listStopOptions() {
   return api<ParadaLer[]>('/paradas', { query: { limit: 200 } })
 }
+
+type VinculoLer = components['schemas']['VinculoLer']
+type UsuariosPagina = components['schemas']['UsuariosPagina']
+type ConviteCriar = components['schemas']['ConviteCriar']
+type ConviteLer = components['schemas']['ConviteLer']
+type FotoUrl = components['schemas']['FotoUrl']
+
+export function listGuardianLinks(studentId: number) {
+  return api<VinculoLer[]>(`/estudantes/${studentId}/responsaveis`)
+}
+
+export function listGuardianUsers() {
+  return api<UsuariosPagina>('/usuarios', { query: { perfil: 'responsavel', limit: 200 } })
+}
+
+export function removeGuardianLink(studentId: number, guardianId: number) {
+  return api<void>(`/estudantes/${studentId}/responsaveis/${guardianId}`, { method: 'DELETE' })
+}
+
+export function createInvite(body: ConviteCriar) {
+  return api<ConviteLer>('/convites', { method: 'POST', json: body })
+}
+
+export function getPhotoUrl(studentId: number) {
+  return api<FotoUrl>(`/estudantes/${studentId}/foto-url`)
+}
+
+export function uploadPhoto(studentId: number, file: File) {
+  const form = new FormData()
+  form.append('foto', file)
+  return api<void>(`/estudantes/${studentId}/foto`, { method: 'PUT', multipart: form })
+}
+
+export function deletePhoto(studentId: number) {
+  return api<void>(`/estudantes/${studentId}/foto`, { method: 'DELETE' })
+}

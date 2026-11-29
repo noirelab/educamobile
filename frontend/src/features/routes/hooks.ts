@@ -5,14 +5,20 @@ import {
   createRoute,
   deleteRoute,
   getRoute,
+  listDriverOptions,
   listEditorStops,
+  listEnrollments,
   listRoutes,
+  listSchoolStudents,
+  listVehicleOptions,
+  replaceEnrollments,
   renameRoute,
   setRouteStops,
 } from './api'
 
 type RotaCriar = components['schemas']['RotaCriar']
 type RotaAtualizar = components['schemas']['RotaAtualizar']
+type InscricaoItem = components['schemas']['InscricaoItem']
 
 const ROUTE_PAGE_SIZE = 200
 
@@ -72,5 +78,30 @@ export function useDeleteRoute() {
   return useMutation({
     mutationFn: (id: number) => deleteRoute(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['routes', 'all'] }),
+  })
+}
+
+export function useCrewOptions() {
+  const vehicles = useQuery({ queryKey: ['routes', 'vehicle-options'], queryFn: listVehicleOptions })
+  const drivers = useQuery({ queryKey: ['routes', 'driver-options'], queryFn: listDriverOptions })
+  return { vehicles, drivers }
+}
+
+export function useEnrollments(routeId: number) {
+  return useQuery({ queryKey: ['routes', 'enrollments', routeId], queryFn: () => listEnrollments(routeId) })
+}
+
+export function useSchoolStudents(escolaId: number, turno: string) {
+  return useQuery({
+    queryKey: ['routes', 'school-students', escolaId, turno],
+    queryFn: () => listSchoolStudents(escolaId, turno),
+  })
+}
+
+export function useReplaceEnrollments(routeId: number) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (items: InscricaoItem[]) => replaceEnrollments(routeId, items),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['routes', 'enrollments', routeId] }),
   })
 }

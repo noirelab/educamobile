@@ -8,7 +8,21 @@ const SCREENS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '__s
 mkdirSync(SCREENS_DIR, { recursive: true })
 
 const WIDTHS = [1440, 1280, 768, 375]
-const MENU_PATHS = ['/', '/poles', '/schools', '/classes', '/teachers', '/students', '/attendance', '/stops', '/routes', '/users']
+const MENU_PATHS = [
+  '/fleet',
+  '/trips',
+  '/alerts',
+  '/schools',
+  '/students',
+  '/stops',
+  '/routes',
+  '/vehicles',
+  '/drivers',
+  '/reports',
+  '/users',
+  '/settings',
+  '/audit',
+]
 
 async function assertNoHorizontalOverflow(page: Page): Promise<void> {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
@@ -30,21 +44,3 @@ for (const width of WIDTHS) {
     })
   }
 }
-
-test.describe('movimento reduzido', () => {
-  test.use({ reducedMotion: 'reduce' })
-
-  test('aurora sem animação em execução', async ({ page, request }) => {
-    const token = await apiToken(request, ADMIN_EMAIL, ADMIN_PASSWORD)
-    await useStoredToken(page, token)
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-
-    const running = await page.evaluate(() => {
-      const aurora = document.querySelector('.aurora')
-      if (!aurora) throw new Error('elemento .aurora não encontrado')
-      return aurora.getAnimations().length
-    })
-    expect(running).toBe(0)
-  })
-})

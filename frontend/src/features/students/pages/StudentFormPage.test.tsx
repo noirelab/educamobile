@@ -134,4 +134,62 @@ describe('StudentFormPage', () => {
     await waitFor(() => expect(body).toBeDefined())
     expect(body).toMatchObject({ escola_id: 2, turno: 'tarde', parada_id: 5, observacoes_cuidado: null })
   })
+
+  it('omits the emergency contact from the PUT when untouched', async () => {
+    mockLookups()
+    let body: Record<string, unknown> | undefined
+    server.use(
+      http.put(`${API}/estudantes/1`, async ({ request }) => {
+        body = (await request.json()) as Record<string, unknown>
+        return HttpResponse.json(ESTUDANTE)
+      }),
+    )
+    renderWithRoutes('/students/1/edit', ROUTES, 'gestor')
+    const user = userEvent.setup()
+
+    expect(await screen.findByDisplayValue('Lucas Ferreira')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+
+    await waitFor(() => expect(body).toBeDefined())
+    expect(body).not.toHaveProperty('contato_emergencia_nome')
+    expect(body).not.toHaveProperty('contato_emergencia_telefone')
+  })
+
+  it('sends the emergency contact when filled', async () => {
+    mockLookups()
+    let body: Record<string, unknown> | undefined
+    server.use(
+      http.put(`${API}/estudantes/1`, async ({ request }) => {
+        body = (await request.json()) as Record<string, unknown>
+        return HttpResponse.json(ESTUDANTE)
+      }),
+    )
+    renderWithRoutes('/students/1/edit', ROUTES, 'gestor')
+    const user = userEvent.setup()
+
+    expect(await screen.findByDisplayValue('Lucas Ferreira')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Nome do contato'), 'Maria Ferreira')
+    await user.type(screen.getByLabelText('Telefone do contato'), '41999990000')
+    await user.type(screen.getByLabelText('Parentesco'), 'Avó')
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+
+    await waitFor(() => expect(body).toBeDefined())
+    expect(body).toMatchObject({
+      contato_emergencia_nome: 'Maria Ferreira',
+      contato_emergencia_telefone: '41999990000',
+      contato_emergencia_parentesco: 'Avó',
+    })
+  })
+
+  it('requires name and phone together', async () => {
+    mockLookups()
+    renderWithRoutes('/students/1/edit', ROUTES, 'gestor')
+    const user = userEvent.setup()
+
+    expect(await screen.findByDisplayValue('Lucas Ferreira')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Nome do contato'), 'Maria Ferreira')
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+
+    expect(await screen.findByText('Informe nome e telefone juntos')).toBeInTheDocument()
+  })
 })

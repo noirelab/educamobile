@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { describe, expect, it, vi } from 'vitest'
 import { server } from '@/test/server'
 import { getRefreshToken, getToken, saveSession, setToken } from '@/shared/auth/session'
-import { api, onUnauthorized } from '@/shared/api/client'
+import { api, apiDownload, onUnauthorized } from '@/shared/api/client'
 
 describe('api client', () => {
   it('sends bearer token and calls onUnauthorized on 401', async () => {
@@ -27,6 +27,30 @@ describe('api client', () => {
     await expect(api('/auth/login', { method: 'POST', form: new URLSearchParams({ username: 'a', password: 'b' }) }))
       .rejects.toMatchObject({ status: 401, detail: 'E-mail ou senha incorretos' })
     expect(spy).not.toHaveBeenCalled()
+  })
+
+  it('sends multipart without forcing a content type', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }))
+    const form = new FormData()
+    form.append('foto', new Blob(['x']), 'foto.jpg')
+    await api('/estudantes/1/foto', { method: 'PUT', multipart: form })
+    const init = fetchSpy.mock.calls[0][1] as RequestInit
+    expect(init.body).toBe(form)
+    expect((init.headers as Record<string, string>)['Content-Type']).toBeUndefined()
+    fetchSpy.mockRestore()
+  })
+
+  it('downloads a file with its name and the bearer token', async () => {
+    setToken('abc')
+    let auth = ''
+    server.use(http.get('*/relatorios/viagens', ({ request }) => {
+      auth = request.headers.get('Authorization') ?? ''
+      return new HttpResponse('a;b', { headers: { 'Content-Type': 'text/csv', 'Content-Disposition': 'attachment; filename="viagens.csv"' } })
+    }))
+    const file = await apiDownload('/relatorios/viagens', { formato: 'csv' })
+    expect(auth).toBe('Bearer abc')
+    expect(file.filename).toBe('viagens.csv')
+    expect(await file.blob.text()).toBe('a;b')
   })
 
   it('omits undefined query params', async () => {

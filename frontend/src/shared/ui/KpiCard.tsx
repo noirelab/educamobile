@@ -23,6 +23,8 @@ export function KpiCard({ label, value, icon: Icon, tone = 'default', loading = 
   return (
     <div
       className="surface lift flex min-h-[104px] flex-col justify-between gap-2 p-[18px]"
+      role="group"
+      aria-label={loading || typeof value === 'object' ? label : `${label}: ${value}`}
       data-tone={tone}
       aria-busy={loading || undefined}
     >

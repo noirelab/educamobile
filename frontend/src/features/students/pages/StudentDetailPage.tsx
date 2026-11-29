@@ -10,6 +10,8 @@ import { PageHeader } from '@/shared/ui/PageHeader'
 import { Panel } from '@/shared/ui/Panel'
 import { PageState } from '@/shared/ui/PageState'
 import { notifySuccess } from '@/shared/ui/toast'
+import { GuardiansPanel } from '../components/GuardiansPanel'
+import { PhotoPanel } from '../components/PhotoPanel'
 import { StudentMiniMap } from '../components/StudentMiniMap'
 import { useDeleteStudent, useStopOptions, useStudent } from '../hooks'
 import { TURNO_LABEL } from '../schemas'
@@ -96,6 +98,14 @@ export function StudentDetailPage() {
               </dd>
             </div>
             <div className="flex flex-col gap-1 sm:col-span-2">
+              <dt className="text-label text-ink-muted">Contato de emergência</dt>
+              <dd className="text-body font-medium text-ink">
+                {student.contato_emergencia_nome
+                  ? `${student.contato_emergencia_nome}${student.contato_emergencia_parentesco ? ` (${student.contato_emergencia_parentesco})` : ''} · ${student.contato_emergencia_telefone ?? ''}`
+                  : '—'}
+              </dd>
+            </div>
+            <div className="flex flex-col gap-1 sm:col-span-2">
               <dt className="text-label text-ink-muted">Observações de cuidado</dt>
               <dd className="text-body font-medium text-ink">{student.observacoes_cuidado ?? '—'}</dd>
             </div>
@@ -109,6 +119,11 @@ export function StudentDetailPage() {
             <PageState status="empty" emptyText="Sem parada associada" />
           )}
         </Panel>
+      </div>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <GuardiansPanel studentId={student.id} canEdit={canEdit} />
+        <PhotoPanel studentId={student.id} hasPhoto={student.tem_foto} canEdit={canEdit} />
       </div>
     </div>
   )

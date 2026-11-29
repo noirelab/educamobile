@@ -33,6 +33,7 @@ function toPayload(values: SchoolFormValues, localizacao: Coordenadas): EscolaCr
     endereco: values.endereco === '' ? null : values.endereco,
     localizacao,
     raio_cerca_m: Number(values.raio_cerca_m),
+    confirma_recebimento: values.confirma_recebimento,
   }
 }
 
@@ -55,6 +56,7 @@ function SchoolForm({ school }: SchoolFormProps) {
       endereco: school?.endereco ?? '',
       localizacao: school?.localizacao ?? null,
       raio_cerca_m: String(school?.raio_cerca_m ?? 150),
+      confirma_recebimento: school?.confirma_recebimento ?? true,
     },
   })
 
@@ -112,6 +114,18 @@ function SchoolForm({ school }: SchoolFormProps) {
           />
           <div className="sm:col-span-2">
             <FloatingField label="Endereço" error={errors.endereco?.message} {...register('endereco')} />
+          </div>
+          <div className="flex items-center gap-3 pb-4 sm:col-span-2">
+            <input
+              id="confirma_recebimento"
+              type="checkbox"
+              role="switch"
+              className="focus-ring h-5 w-5 accent-[var(--accent)]"
+              {...register('confirma_recebimento')}
+            />
+            <label htmlFor="confirma_recebimento" className="text-body text-ink">
+              Escola confirma o recebimento das crianças
+            </label>
           </div>
           <section className="flex flex-col gap-2 sm:col-span-2">
             <h2 className="text-section font-semibold text-ink">Localização</h2>

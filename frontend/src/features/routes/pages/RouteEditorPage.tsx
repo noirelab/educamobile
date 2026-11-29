@@ -21,6 +21,8 @@ import { PageHeader } from '@/shared/ui/PageHeader'
 import { PageState } from '@/shared/ui/PageState'
 import { Panel } from '@/shared/ui/Panel'
 import { notifyError, notifySuccess } from '@/shared/ui/toast'
+import { CrewPanel } from '../components/CrewPanel'
+import { EnrollmentsPanel } from '../components/EnrollmentsPanel'
 import { RouteEditorMap } from '../components/RoutesMap'
 import { StopSequence } from '../components/StopSequence'
 import { useDeleteRoute, useEditorStops, useRenameRoute, useRoute, useSetRouteStops } from '../hooks'
@@ -168,7 +170,7 @@ export function RouteEditorPage() {
         </span>
       </PageHeader>
       <div className="grid gap-5 lg:grid-cols-[1fr_1.6fr] lg:items-start">
-        <Panel title="Sequência de paradas">
+        <Panel title="Sequência de paradas" caption="A ordem das paradas é definida manualmente.">
           {current.length === 0 ? (
             <p className="px-1 py-6 text-center text-body text-ink-muted">
               {canEdit ? 'Adicione paradas clicando no mapa' : 'Nenhuma parada nesta rota'}
@@ -220,6 +222,10 @@ export function RouteEditorPage() {
             />
           )}
         </Panel>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-[1fr_1.6fr]">
+        <CrewPanel key={`${route.veiculo_id}-${route.motorista_id}`} route={route} canEdit={canEdit} />
+        <EnrollmentsPanel route={route} canEdit={canEdit} />
       </div>
     </div>
   )

@@ -10,7 +10,7 @@ export function ComingSoonPage() {
       <h1 className="text-section font-semibold text-ink">Em construção</h1>
       <p className="text-body text-ink-muted">Esta seção estará disponível em breve</p>
       <Button asChild variant="secondary">
-        <Link to="/">Voltar ao painel</Link>
+        <Link to="/">Voltar ao início</Link>
       </Button>
     </Surface>
   )

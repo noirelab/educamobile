@@ -17,19 +17,33 @@ import { studentSchema, TURNO_LABEL, TURNOS, type StudentFormValues } from '../s
 type EstudanteLer = components['schemas']['EstudanteLer']
 type EstudanteCriar = components['schemas']['EstudanteCriar']
 
-// Novo na API: contato de emergência (ver features/students/api.ts). O formulário ainda não tem os
-// campos; enquanto não tiver, não os inclua no payload: omitidos, o backend mantém o contato salvo.
-// Ao criar a seção, mande nome e telefone juntos (e os três como null para remover).
-const FORM_FIELDS = ['nome', 'data_nascimento', 'escola_id', 'turno', 'parada_id', 'observacoes_cuidado'] as const
+const CONTACT_FIELDS = ['contato_emergencia_nome', 'contato_emergencia_telefone', 'contato_emergencia_parentesco'] as const
+
+const FORM_FIELDS = [
+  'nome',
+  'data_nascimento',
+  'escola_id',
+  'turno',
+  'parada_id',
+  'observacoes_cuidado',
+  ...CONTACT_FIELDS,
+] as const
 type FormField = (typeof FORM_FIELDS)[number]
 
 function isFormField(field: string): field is FormField {
   return (FORM_FIELDS as readonly string[]).includes(field)
 }
 
-function toPayload(values: StudentFormValues): EstudanteCriar {
+function contactPayload(values: StudentFormValues, student?: EstudanteLer): Partial<EstudanteCriar> {
+  const changed = CONTACT_FIELDS.some((field) => values[field] !== (student?.[field] ?? ''))
+  if (!changed) return {}
+  return Object.fromEntries(CONTACT_FIELDS.map((field) => [field, values[field] === '' ? null : values[field]]))
+}
+
+function toPayload(values: StudentFormValues, student?: EstudanteLer): EstudanteCriar {
   const observacoes = values.observacoes_cuidado.trim()
   return {
+    ...contactPayload(values, student),
     nome: values.nome.trim(),
     data_nascimento: values.data_nascimento,
     escola_id: Number(values.escola_id),
@@ -58,6 +72,9 @@ function StudentForm({ student }: { student?: EstudanteLer }) {
       turno: student?.turno ?? 'manha',
       parada_id: String(student?.parada_id ?? ''),
       observacoes_cuidado: student?.observacoes_cuidado ?? '',
+      contato_emergencia_nome: student?.contato_emergencia_nome ?? '',
+      contato_emergencia_telefone: student?.contato_emergencia_telefone ?? '',
+      contato_emergencia_parentesco: student?.contato_emergencia_parentesco ?? '',
     },
   })
 
@@ -81,7 +98,7 @@ function StudentForm({ student }: { student?: EstudanteLer }) {
 
   async function onSubmit(values: StudentFormValues) {
     try {
-      const saved = await save.mutateAsync(toPayload(values))
+      const saved = await save.mutateAsync(toPayload(values, student))
       notifySuccess('Estudante salvo')
       navigate(`/students/${saved.id}`)
     } catch (e) {
@@ -139,6 +156,32 @@ function StudentForm({ student }: { student?: EstudanteLer }) {
               {...register('observacoes_cuidado')}
             />
           </div>
+          <section className="flex flex-col sm:col-span-2">
+            <h2 className="text-section font-semibold text-ink">Contato de emergência</h2>
+            <p className="mb-3 text-caption text-ink-muted">
+              Opcional. A gestão liga para este contato quando não fala com o responsável.
+            </p>
+            <div className="grid gap-x-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <FloatingField
+                  label="Nome do contato"
+                  error={errors.contato_emergencia_nome?.message}
+                  {...register('contato_emergencia_nome')}
+                />
+              </div>
+              <FloatingField
+                label="Telefone do contato"
+                inputMode="tel"
+                error={errors.contato_emergencia_telefone?.message}
+                {...register('contato_emergencia_telefone')}
+              />
+              <FloatingField
+                label="Parentesco"
+                error={errors.contato_emergencia_parentesco?.message}
+                {...register('contato_emergencia_parentesco')}
+              />
+            </div>
+          </section>
           <div className="flex justify-end gap-2 pt-6 sm:col-span-2">
             <Button variant="ghost" asChild>
               <Link to={student ? `/students/${student.id}` : '/students'}>Cancelar</Link>

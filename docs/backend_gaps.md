@@ -5,6 +5,10 @@ Levantado em 28/11/2026, comparando a decisão do grupo com os commits até `32c
 | Falta | Uso no frontend | Enquanto não existir |
 | --- | --- | --- |
 | Cálculo automático da rota: sugerir as paradas e a ordem delas a partir dos endereços (coordenadas) dos alunos inscritos e da escola | Botão "calcular rota" no editor de rota do gestor | O gestor escolhe as paradas e a ordem manualmente (`PUT /rotas/{id}/paradas`). A API só calcula o trajeto em linha reta e `distancia_m` |
+| Nome da rota em `ViagemLer` (ou `GET /rotas` liberado ao motorista) | Cartão da viagem em "Minhas viagens" | O cartão mostra só sentido e turno |
+| Versão e texto do termo de consentimento (`GET` público do termo vigente) | Tela "Aceitar termo" do responsável | Versão `2026-11` fixa no frontend e texto escrito na tela; se `VERSAO_TERMO_CONSENTIMENTO` mudar, o aceite falha até atualizar o frontend |
+| Busca de estudante da escola pelo nome, liberada ao motorista durante a viagem | Embarque fora da lista (`embarque_fora_da_lista` exige `estudante_id`) | Não há tela; o motorista pede à gestão |
+| Nome do responsável em `VinculoLer` | Lista de responsáveis no detalhe do estudante | Nome buscado em `GET /usuarios?perfil=responsavel` (até 200) |
 
 ---
 

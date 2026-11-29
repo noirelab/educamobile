@@ -2,13 +2,15 @@ export class ApiError extends Error {
   status: number
   detail: string
   fieldErrors: Record<string, string>
+  extra: Record<string, unknown>
 
-  constructor(status: number, detail: string, fieldErrors: Record<string, string> = {}) {
+  constructor(status: number, detail: string, fieldErrors: Record<string, string> = {}, extra: Record<string, unknown> = {}) {
     super(detail)
     this.name = 'ApiError'
     this.status = status
     this.detail = detail
     this.fieldErrors = fieldErrors
+    this.extra = extra
   }
 }
 
@@ -19,6 +21,11 @@ export function toApiError(status: number, body: unknown): ApiError {
 
   if (typeof raw === 'string') {
     return new ApiError(status, raw)
+  }
+
+  if (typeof raw === 'object' && raw !== null && !Array.isArray(raw)) {
+    const { mensagem, ...extra } = raw as { mensagem?: unknown }
+    return new ApiError(status, typeof mensagem === 'string' ? mensagem : '', {}, extra)
   }
 
   if (Array.isArray(raw)) {

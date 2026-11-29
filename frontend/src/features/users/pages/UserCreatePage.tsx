@@ -14,14 +14,14 @@ import { Panel } from '@/shared/ui/Panel'
 import { notifyError } from '@/shared/ui/toast'
 import { useAuth } from '@/shared/auth/useAuth'
 import { PERFIL_LABEL, PERFIS_CRIAVEIS, PERFIS_CRIAVEIS_PELO_GESTOR } from '../labels'
-import { useCreateUser } from '../hooks'
+import { useCreateUser, useSchoolOptions } from '../hooks'
 import { userCreateSchema, type UserCreateValues } from '../schemas'
 
 type UsuarioLer = components['schemas']['UsuarioLer']
 type UsuarioCriar = components['schemas']['UsuarioCriar']
 type Perfil = components['schemas']['Perfil']
 
-const FORM_FIELDS = ['nome', 'email', 'perfil', 'senha'] as const
+const FORM_FIELDS = ['nome', 'email', 'perfil', 'senha', 'escola_id'] as const
 type FormField = (typeof FORM_FIELDS)[number]
 
 const EMAIL_CONFLICT = 'E-mail já cadastrado'
@@ -36,6 +36,7 @@ function toPayload(values: UserCreateValues): UsuarioCriar {
     email: values.email.toLowerCase(),
     perfil: values.perfil as Perfil,
     senha: values.senha,
+    ...(values.perfil === 'escola' ? { escola_id: Number(values.escola_id) } : {}),
   }
 }
 
@@ -60,9 +61,12 @@ function UserForm({ onCreated }: UserFormProps) {
       perfil: '',
       senha: '',
       confirmar_senha: '',
+      escola_id: '',
     },
   })
   const senha = watch('senha')
+  const perfil = watch('perfil')
+  const schools = useSchoolOptions(perfil === 'escola')
 
   function applyServerError(e: unknown) {
     if (!(e instanceof ApiError)) {
@@ -114,6 +118,20 @@ function UserForm({ onCreated }: UserFormProps) {
           ))}
         </select>
       </Field>
+      {perfil === 'escola' ? (
+        <Field label="Escola" error={errors.escola_id?.message}>
+          <select {...register('escola_id')}>
+            <option value="">Selecione a escola</option>
+            {(schools.data ?? []).map((school) => (
+              <option key={school.id} value={school.id}>
+                {school.nome}
+              </option>
+            ))}
+          </select>
+        </Field>
+      ) : (
+        <div className="hidden sm:block" />
+      )}
       <div>
         <FloatingField
           label="Senha"
@@ -145,7 +163,7 @@ function UserForm({ onCreated }: UserFormProps) {
       </div>
       <div className="flex justify-end gap-2 pt-6 sm:col-span-2">
         <Button variant="ghost" asChild>
-          <Link to="/">Cancelar</Link>
+          <Link to="/users">Cancelar</Link>
         </Button>
         <Button type="submit" disabled={create.isPending}>
           Criar usuário
@@ -194,12 +212,9 @@ export function UserCreatePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Usuários" description="Criar acesso para a equipe" />
+      <PageHeader title="Novo usuário" description="Criar acesso para a equipe" />
       <div className="flex max-w-[720px] items-start gap-3 rounded-[14px] bg-accent-soft px-4 py-3 text-body text-accent">
         <Info size={18} strokeWidth={1.75} aria-hidden="true" className="mt-0.5 shrink-0" />
-        {/* Reformulado: o responsável aceita o convite em POST /auth/convites/aceitar, com o
-            código no corpo ({ codigo, ... }), não mais na URL. Perfis novos: gestor, motorista,
-            monitor (opcional na viagem) e responsável. */}
         <p>Responsáveis não são cadastrados aqui: eles entram por convite, vinculados ao estudante</p>
       </div>
       {created ? (

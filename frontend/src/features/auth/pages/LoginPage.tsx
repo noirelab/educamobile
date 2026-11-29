@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff, Info } from 'lucide-react'
 import { ApiError, errorMessage } from '@/shared/api/errors'
 import { useAuth } from '@/shared/auth/useAuth'
@@ -32,6 +32,7 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
 
   const expired = searchParams.get('expired') === '1'
+  const invited = searchParams.get('invite') === 'ok'
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -63,6 +64,16 @@ export function LoginPage() {
             >
               <Info size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
               <p>Sua sessão expirou. Entre novamente</p>
+            </div>
+          )}
+
+          {invited && (
+            <div
+              role="status"
+              className="mb-4 flex items-center gap-2 rounded-[14px] bg-accent-soft px-3.5 py-3 text-label text-accent"
+            >
+              <Info size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+              <p>Conta criada. Entre com seu e-mail e senha.</p>
             </div>
           )}
 
@@ -113,6 +124,9 @@ export function LoginPage() {
               </Button>
             </div>
           </form>
+          <Link to="/invite" className="mt-4 flex min-h-[44px] items-center justify-center text-label font-semibold text-accent">
+            Recebi um código de convite
+          </Link>
         </div>
       </Surface>
     </main>

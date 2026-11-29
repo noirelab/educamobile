@@ -10,6 +10,8 @@ const API = 'http://api.test'
 
 const ROUTES = [{ path: '/users', element: <UserCreatePage /> }]
 
+const ESCOLAS = [{ id: 2, nome: 'EMEF Centro', codigo_inep: null, endereco: null, localizacao: { latitude: 0, longitude: 0 }, raio_cerca_m: 150, confirma_recebimento: true }]
+
 const SENHA = 'Senha-forte-123'
 
 async function fillBase(user: ReturnType<typeof userEvent.setup>, perfil: string) {
@@ -141,5 +143,30 @@ describe('UserCreatePage', () => {
 
     expect(await screen.findByText('E-mail já cadastrado')).toBeInTheDocument()
     await waitFor(() => expect(screen.getByLabelText('E-mail')).toHaveAttribute('aria-invalid', 'true'))
+  })
+
+  it('requires a school for the escola profile and sends escola_id', async () => {
+    let body: Record<string, unknown> | undefined
+    server.use(
+      http.get(`${API}/escolas`, () => HttpResponse.json(ESCOLAS)),
+      http.post(`${API}/usuarios`, async ({ request }) => {
+        body = (await request.json()) as Record<string, unknown>
+        return HttpResponse.json({ id: 9, nome: 'Ana Souza', email: 'ana@educa.test', perfil: 'escola', ativo: true, escola_id: 2 }, { status: 201 })
+      }),
+    )
+    renderWithRoutes('/users', ROUTES, 'gestor')
+    const user = userEvent.setup()
+    await screen.findByLabelText('Nome')
+    await fillBase(user, 'escola')
+    await user.type(screen.getByLabelText('Senha'), SENHA)
+    await user.type(screen.getByLabelText('Confirmar senha'), SENHA)
+    await user.click(screen.getByRole('button', { name: 'Criar usuário' }))
+
+    expect(await screen.findByText('Informe a escola')).toBeInTheDocument()
+    expect(body).toBeUndefined()
+
+    await user.selectOptions(screen.getByLabelText('Escola'), await screen.findByRole('option', { name: 'EMEF Centro' }))
+    await user.click(screen.getByRole('button', { name: 'Criar usuário' }))
+    await waitFor(() => expect(body).toMatchObject({ perfil: 'escola', escola_id: 2 }))
   })
 })

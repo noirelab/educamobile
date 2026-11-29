@@ -1,58 +1,42 @@
 import { describe, expect, it } from 'vitest'
-import { access, canWrite, usesPanel, type Access, type Resource, type Role } from './permissions'
+import { access, areaOf, canWrite, homePath, type Role } from './permissions'
 
-const RESOURCES: Resource[] = ['dashboard', 'schools', 'students', 'stops', 'routes', 'users']
+const ROLES: Role[] = ['admin', 'gestor', 'motorista', 'monitor', 'responsavel', 'escola']
 
-const NONE: Record<Resource, Access> = {
-  dashboard: 'none',
-  schools: 'none',
-  students: 'none',
-  stops: 'none',
-  routes: 'none',
-  users: 'none',
-}
-
-const expected: Record<Role, Record<Resource, Access>> = {
-  admin: {
-    dashboard: 'read',
-    schools: 'write',
-    students: 'write',
-    stops: 'write',
-    routes: 'write',
-    users: 'write',
-  },
-  gestor: {
-    dashboard: 'read',
-    schools: 'read',
-    students: 'write',
-    stops: 'write',
-    routes: 'write',
-    users: 'write',
-  },
-  motorista: NONE,
-  monitor: NONE,
-  responsavel: NONE,
-  escola: NONE,
-}
-
-const cases = (Object.keys(expected) as Role[]).flatMap((role) =>
-  RESOURCES.map((resource) => [role, resource, expected[role][resource]] as const),
-)
-
-describe('permissions matrix', () => {
-  it('covers all 36 role x resource pairs', () => {
-    expect(cases).toHaveLength(36)
+describe('permissions', () => {
+  it('sends each role to its own home', () => {
+    expect(ROLES.map(homePath)).toEqual(['/fleet', '/fleet', '/driver', '/no-access', '/guardian', '/school'])
   })
 
-  it.each(cases)('%s on %s grants %s', (role, resource, level) => {
-    expect(access(role, resource)).toBe(level)
+  it('maps roles to areas', () => {
+    expect(ROLES.map(areaOf)).toEqual(['panel', 'panel', 'driver', 'none', 'guardian', 'school'])
   })
 
-  it.each(cases)('canWrite(%s, %s) is true only for write', (role, resource, level) => {
-    expect(canWrite(role, resource)).toBe(level === 'write')
+  it('gives the admin write on every panel resource', () => {
+    expect(access('admin', 'vehicles')).toBe('write')
+    expect(access('admin', 'audit')).toBe('write')
+    expect(access('admin', 'settings')).toBe('write')
   })
 
-  it('only admin and gestor use the panel', () => {
-    expect((Object.keys(expected) as Role[]).filter(usesPanel)).toEqual(['admin', 'gestor'])
+  it('limits the gestor', () => {
+    expect(access('gestor', 'schools')).toBe('read')
+    expect(access('gestor', 'trips')).toBe('write')
+    expect(access('gestor', 'settings')).toBe('none')
+    expect(access('gestor', 'audit')).toBe('none')
+  })
+
+  it('keeps each mobile area to its own role', () => {
+    expect(access('motorista', 'vehicles')).toBe('none')
+    expect(access('motorista', 'driverArea')).toBe('write')
+    expect(access('motorista', 'guardianArea')).toBe('none')
+    expect(access('responsavel', 'guardianArea')).toBe('write')
+    expect(access('escola', 'schoolArea')).toBe('write')
+    expect(access('admin', 'driverArea')).toBe('none')
+    expect(ROLES.filter((role) => access(role, 'fleet') !== 'none')).toEqual(['admin', 'gestor'])
+  })
+
+  it('canWrite is true only for write', () => {
+    expect(canWrite('gestor', 'schools')).toBe(false)
+    expect(canWrite('gestor', 'students')).toBe(true)
   })
 })

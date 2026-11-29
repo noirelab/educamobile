@@ -9,6 +9,9 @@ const BASE = {
   turno: 'manha',
   parada_id: '',
   observacoes_cuidado: '',
+  contato_emergencia_nome: '',
+  contato_emergencia_telefone: '',
+  contato_emergencia_parentesco: '',
 }
 
 describe('studentSchema', () => {

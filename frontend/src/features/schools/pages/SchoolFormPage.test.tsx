@@ -50,8 +50,28 @@ describe('SchoolFormPage', () => {
         endereco: null,
         localizacao: { latitude: -25.43, longitude: -49.27 },
         raio_cerca_m: 150,
+        confirma_recebimento: true,
       }),
     )
+  })
+
+  it('sends confirma_recebimento false when the switch is turned off', async () => {
+    let body: { confirma_recebimento?: boolean } = {}
+    server.use(
+      http.post(`${API}/escolas`, async ({ request }) => {
+        body = (await request.json()) as typeof body
+        return HttpResponse.json({ id: 9, nome: 'EMEF Centro' }, { status: 201 })
+      }),
+    )
+    renderWithRoutes('/schools/new', ROUTES)
+    const user = userEvent.setup()
+
+    await user.type(await screen.findByLabelText('Nome'), 'EMEF Centro')
+    await fillLocation(user)
+    await user.click(screen.getByRole('switch', { name: 'Escola confirma o recebimento das crianças' }))
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+
+    await waitFor(() => expect(body.confirma_recebimento).toBe(false))
   })
 
   it('blocks submit when codigo_inep does not have 8 digits', async () => {
@@ -118,6 +138,7 @@ describe('SchoolFormPage', () => {
           endereco: 'Rua A, 10',
           localizacao: { latitude: -25.5, longitude: -49.3 },
           raio_cerca_m: 200,
+          confirma_recebimento: false,
         }),
       ),
       http.put(`${API}/escolas/3`, async ({ request }) => {
@@ -141,6 +162,7 @@ describe('SchoolFormPage', () => {
         endereco: 'Rua A, 10',
         localizacao: { latitude: -25.5, longitude: -49.3 },
         raio_cerca_m: 200,
+        confirma_recebimento: false,
       }),
     )
   })

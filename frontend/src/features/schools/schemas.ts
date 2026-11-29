@@ -11,6 +11,7 @@ export type SchoolFormValues = {
   endereco: string
   localizacao: z.infer<typeof pointSchema> | null
   raio_cerca_m: string
+  confirma_recebimento: boolean
 }
 
 export const schoolSchema: z.ZodType<SchoolFormValues, SchoolFormValues> = z.object({
@@ -23,5 +24,6 @@ export const schoolSchema: z.ZodType<SchoolFormValues, SchoolFormValues> = z.obj
   raio_cerca_m: z
     .string()
     .refine((value) => /^\d+$/.test(value) && Number(value) >= 20 && Number(value) <= 2000, 'Entre 20 e 2000 metros'),
+  confirma_recebimento: z.boolean(),
   localizacao: pointSchema.nullable().refine((value) => value !== null, 'Marque a localização no mapa'),
 })

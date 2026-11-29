@@ -117,4 +117,24 @@ describe('ProfilePage', () => {
     await waitFor(() => expect(called).toBe(true))
     await waitFor(() => expect(getToken()).toBeNull())
   })
+
+  it('lists sessions and ends one', async () => {
+    let revoked = false
+    server.use(
+      http.get(`${API}/auth/sessoes`, () =>
+        HttpResponse.json([{ id: 7, criada_em: '2026-11-28T10:00:00Z', expira_em: '2026-12-28T10:00:00Z', ip: '10.0.0.1', user_agent: 'Firefox no Linux' }]),
+      ),
+      http.delete(`${API}/auth/sessoes/7`, () => {
+        revoked = true
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+    renderWithRoutes('/profile', ROUTES, 'gestor')
+    const user = userEvent.setup()
+
+    expect(await screen.findByText('Firefox no Linux')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Encerrar sessão Firefox no Linux' }))
+    await waitFor(() => expect(revoked).toBe(true))
+    expect(screen.getByRole('button', { name: 'Sair de todos os aparelhos' })).toBeInTheDocument()
+  })
 })

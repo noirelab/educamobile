@@ -8,8 +8,12 @@ export const userCreateSchema = z
     perfil: z.string().refine((value) => (PERFIS_CRIAVEIS as string[]).includes(value), 'Informe o perfil'),
     senha: z.string().min(10, 'Mínimo de 10 caracteres').max(128, 'Máximo de 128 caracteres'),
     confirmar_senha: z.string(),
+    escola_id: z.string(),
   })
   .superRefine((values, ctx) => {
+    if (values.perfil === 'escola' && values.escola_id === '') {
+      ctx.addIssue({ code: 'custom', path: ['escola_id'], message: 'Informe a escola' })
+    }
     if (values.senha !== values.confirmar_senha) {
       ctx.addIssue({ code: 'custom', path: ['confirmar_senha'], message: 'As senhas não conferem' })
     }

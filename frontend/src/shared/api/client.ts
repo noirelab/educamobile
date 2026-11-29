@@ -10,12 +10,13 @@ export type ApiOptions = {
   query?: Record<string, QueryValue>
   json?: unknown
   form?: URLSearchParams
+  multipart?: FormData
 }
 
 const LOGIN_PATH = '/auth/login'
 const REFRESH_PATH = '/auth/refresh'
 // Rotas que não usam o token de acesso: um 401 nelas não significa sessão vencida.
-const PUBLIC_PATHS = new Set([LOGIN_PATH, REFRESH_PATH, '/auth/logout'])
+const PUBLIC_PATHS = new Set([LOGIN_PATH, REFRESH_PATH, '/auth/logout', '/auth/convites/aceitar'])
 // Renova um pouco antes de vencer, para a requisição não sair com um token quase morto.
 const RENEW_MARGIN_MS = 30_000
 
@@ -126,8 +127,10 @@ function send(path: string, opts: ApiOptions): Promise<Response> {
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
 
-  let body: string | undefined
-  if (opts.form) {
+  let body: string | FormData | undefined
+  if (opts.multipart) {
+    body = opts.multipart
+  } else if (opts.form) {
     headers['Content-Type'] = 'application/x-www-form-urlencoded'
     body = opts.form.toString()
   } else if (opts.json !== undefined) {
@@ -138,7 +141,7 @@ function send(path: string, opts: ApiOptions): Promise<Response> {
   return fetch(buildUrl(path, opts.query), { method: opts.method ?? 'GET', headers, body })
 }
 
-export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
+async function request(path: string, opts: ApiOptions): Promise<Response> {
   const isPublic = PUBLIC_PATHS.has(path)
   if (!isPublic && expiresSoon()) await renewSession()
 
@@ -165,6 +168,18 @@ export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
     throw toApiError(response.status, await parseBody(response))
   }
 
+  return response
+}
+
+export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
+  const response = await request(path, opts)
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
+}
+
+export async function apiDownload(path: string, query?: Record<string, QueryValue>): Promise<{ blob: Blob; filename: string | null }> {
+  const response = await request(path, { query })
+  const disposition = response.headers.get('Content-Disposition') ?? ''
+  const match = /filename="?([^";]+)"?/.exec(disposition)
+  return { blob: await response.blob(), filename: match ? match[1] : null }
 }

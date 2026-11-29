@@ -20,7 +20,6 @@ export function NavList({ onNavigate }: NavListProps) {
             <li key={item.path}>
               <NavLink
                 to={item.path}
-                end={item.path === '/'}
                 onClick={onNavigate}
                 className={({ isActive }) =>
                   cn(

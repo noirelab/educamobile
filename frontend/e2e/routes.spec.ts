@@ -30,6 +30,7 @@ test('gestor monta rota com três paradas e vê a distância em metros', async (
   await page.goto('/routes')
   await page.getByRole('button', { name: 'Nova rota' }).click()
   await page.getByLabel('Nome', { exact: true }).fill(nomeRota)
+  await page.getByLabel('Escola de destino').selectOption(String(scenario.school.id))
   await page.getByRole('button', { name: 'Criar', exact: true }).click()
 
   await expect(page.getByRole('heading', { name: nomeRota })).toBeVisible()

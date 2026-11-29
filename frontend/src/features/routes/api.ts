@@ -36,3 +36,29 @@ export function deleteRoute(id: number) {
 export function listEditorStops() {
   return api<ParadaLer[]>('/paradas', { query: { limit: 500 } })
 }
+
+type VeiculosPagina = components['schemas']['VeiculosPagina']
+type MotoristasPagina = components['schemas']['MotoristasPagina']
+type InscricaoLer = components['schemas']['InscricaoLer']
+type InscricaoItem = components['schemas']['InscricaoItem']
+type EstudantesPagina = components['schemas']['EstudantesPagina']
+
+export function listVehicleOptions() {
+  return api<VeiculosPagina>('/veiculos', { query: { limit: 200 } })
+}
+
+export function listDriverOptions() {
+  return api<MotoristasPagina>('/motoristas', { query: { limit: 200 } })
+}
+
+export function listEnrollments(routeId: number) {
+  return api<InscricaoLer[]>(`/rotas/${routeId}/inscricoes`)
+}
+
+export function replaceEnrollments(routeId: number, inscricoes: InscricaoItem[]) {
+  return api<InscricaoLer[]>(`/rotas/${routeId}/inscricoes`, { method: 'PUT', json: { inscricoes } })
+}
+
+export function listSchoolStudents(escolaId: number, turno: string) {
+  return api<EstudantesPagina>('/estudantes', { query: { escola_id: escolaId, turno, limit: 200 } })
+}

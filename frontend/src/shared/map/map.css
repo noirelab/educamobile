@@ -59,3 +59,11 @@
   box-shadow: 0 2px 6px rgba(15, 30, 51, 0.25);
   cursor: grab;
 }
+
+.bus-marker {
+  box-sizing: border-box;
+  border: 3px solid #ffffff;
+  border-radius: 9999px;
+  background-color: #f59e0b;
+  box-shadow: 0 2px 8px rgba(15, 30, 51, 0.35);
+}
