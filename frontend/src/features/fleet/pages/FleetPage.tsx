@@ -34,7 +34,7 @@ export function FleetPage() {
         </Panel>
       )}
       {items.length > 0 && (
-        <div className="grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <Panel className="p-2.5 lg:p-2.5">
             <FleetMap items={items} />
           </Panel>
