@@ -13,7 +13,7 @@ export function AppShell() {
       <Sidebar />
       <div className="flex min-w-0 flex-col gap-5">
         <Topbar onOpenMenu={() => setMenuOpen(true)} />
-        <main className="mx-0 flex w-full max-w-[1360px] flex-1 flex-col gap-5">
+        <main className="flex w-full flex-1 flex-col gap-5">
           <div key={location.pathname} className="page-enter flex flex-col gap-5">
             <Outlet />
           </div>
