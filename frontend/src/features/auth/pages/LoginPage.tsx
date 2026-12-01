@@ -128,6 +128,7 @@ export function LoginPage() {
             Recebi um código de convite
           </Link>
         </div>
+        <img src="/utfpr-logo.svg" alt="UTFPR" className="mt-8 h-10 w-auto self-center" />
       </Surface>
     </main>
   )

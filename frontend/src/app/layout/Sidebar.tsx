@@ -66,6 +66,7 @@ export function SidebarBody({ onNavigate }: NavListProps) {
   return (
     <div className="flex h-full flex-col gap-6">
       <div className="px-1">
+        <img src="/utfpr-logo-white.svg" alt="UTFPR" className="mb-3 h-8 w-auto" />
         <p className="text-[18px] font-bold leading-6 text-on-sidebar">EducaMobile</p>
         <p className="text-caption text-on-sidebar/70">Secretaria de Educação</p>
       </div>

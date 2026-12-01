@@ -49,6 +49,7 @@ export function InvitePage() {
             Criar acesso
           </Button>
         </form>
+        <img src="/utfpr-logo.svg" alt="UTFPR" className="mt-8 h-10 w-auto self-center" />
       </Surface>
     </main>
   )
